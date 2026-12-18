@@ -83,6 +83,11 @@ alter table public.policies enable row level security;
 alter table public.evidence_scans enable row level security;
 alter table public.audit_logs enable row level security;
 
+-- Grant API role access to public schema tables
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to anon, authenticated, service_role;
+grant all on all sequences in schema public to anon, authenticated, service_role;
+
 -- Public demo policies (for single-tenant demo deployment; lock down with auth.uid() for multi-tenant prod)
 create policy "Allow read/write workspaces" on public.workspaces for all using (true) with check (true);
 create policy "Allow read/write controls" on public.controls for all using (true) with check (true);
