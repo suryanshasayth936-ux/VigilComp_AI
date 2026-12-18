@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page-light: #f6f8fb;
+  --bg-page-dark: #090d16;
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #111827;
+  --bg-subtle-light: #eef2f7;
+  --bg-subtle-dark: #192234;
+  --border-light: #d8e0eb;
+  --border-dark: #283548;
+  --text-primary-light: #0f172a;
+  --text-primary-dark: #f1f5f9;
+  --text-muted-light: #475569;
+  --text-muted-dark: #94a3b8;
+  --accent-light: #059669;
+  --accent-dark: #34d399;
+
+  --bg-page: var(--bg-page-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-subtle: var(--bg-subtle-light);
+  --border-color: var(--border-light);
+  --text-primary: var(--text-primary-light);
+  --text-muted: var(--text-muted-light);
+  --accent-brand: var(--accent-light);
+
+  color-scheme: light dark;
+  accent-color: var(--accent-brand);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: var(--bg-page-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-subtle: var(--bg-subtle-dark);
+    --border-color: var(--border-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-muted: var(--text-muted-dark);
+    --accent-brand: var(--accent-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+    --border-color: light-dark(var(--border-light), var(--border-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --accent-brand: light-dark(var(--accent-light), var(--accent-dark));
+  }
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100%;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 0.875rem;
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-brand);
+  outline-offset: 2px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  inset-block-start: -100px;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--accent-brand);
+  color: #06281e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+/* Native <dialog> top-layer & scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  max-width: min(44rem, calc(100vw - 2rem));
+  width: 100%;
+  margin: auto;
+  padding: 0;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+}
+
+dialog::backdrop {
+  background: rgb(2 6 23 / 0.65);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Responsive controls table */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.controls-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.controls-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background-color: var(--bg-subtle);
+}
+
+.controls-table th,
+.controls-table td {
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.875rem 1rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+@container (width < 680px) {
+  .controls-table,
+  .controls-table thead,
+  .controls-table tbody,
+  .controls-table tr,
+  .controls-table th,
+  .controls-table td {
+    display: block;
+  }
+
+  .controls-table thead {
+    display: none;
+  }
+
+  .controls-table tr {
+    margin-block-end: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    background-color: var(--bg-surface);
+    padding: 0.5rem;
+  }
+
+  .controls-table td,
+  .controls-table tbody th {
+    border-bottom: 0;
+    padding: 0.45rem 0.65rem;
+  }
+}
