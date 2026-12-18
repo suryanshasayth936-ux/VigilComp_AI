@@ -54,7 +54,12 @@ B2B startups routinely get blocked from closing enterprise contracts because buy
 5. **Developer Portfolio View (`/portfolio`)**: Built-in portfolio & startup research overview linking directly to the live application.
 
 ### Screenshots
-> _Add 2–3 screenshots of your running deployment before final submission (e.g., Controls Matrix, GitHub Scanner, and AI Policy Studio)._
+
+#### Compliance Command Center & Controls Matrix
+![VigilComp AI Compliance Dashboard](./docs/screenshots/dashboard.png)
+
+#### Developer Portfolio & Startup Research View (`/portfolio`)
+![VigilComp AI Portfolio Page](./docs/screenshots/portfolio.png)
 
 ---
 
@@ -122,9 +127,9 @@ VigilComp AI integrates **Google Gemini 4 Hydrogen** (`gemini-4-hydrogen`) using
 ## 9. Live Deployment & Domain Links
 
 - **GitHub Repository:** [https://github.com/suryanshasayth936-ux/VigilComp_AI](https://github.com/suryanshasayth936-ux/VigilComp_AI)
-- **Live Deployed App:** _Add your Vercel URL here (e.g., `https://vigilcomp-ai.vercel.app`)_
-- **Personal Developer Domain:** _Add your personal domain here (e.g., `https://yourname.tech`)_
-- **YouTube Demo Video:** _Add your 5–10 min YouTube link here_
+- **Live Deployed App:** [https://vigil-comp-ai.vercel.app](https://vigil-comp-ai.vercel.app)
+- **Personal Developer Domain:** [https://suryanshseth.tech](https://suryanshseth.tech) (and built-in profile view at [`/portfolio`](https://vigil-comp-ai.vercel.app/portfolio))
+- **YouTube Demo Video:** _Not uploaded yet (optional / add link if recorded)_
 
 ---
 
